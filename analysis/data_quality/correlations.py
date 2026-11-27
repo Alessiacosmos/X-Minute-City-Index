@@ -2,10 +2,10 @@
 import itertools
 import json
 from pathlib import Path
+from typing import Optional
 
 import geopandas as gpd
 import numpy as np
-import pandas as pd
 from matplotlib import pyplot as plt
 
 from omegaconf import DictConfig
@@ -15,6 +15,7 @@ from analysis.utils import (
     country_map,
     calc_correlation_data_quality,
     calc_correlation_accessibility_anal,
+    load_city_population_to_scores,
 )
 from xmin_core.utils.configure import initialize_configs
 
@@ -140,7 +141,7 @@ def calc_category_correlations(
 
 def calc_correlation_pop_size(
     configs: DictConfig,
-    city_population_descriptor: Path,
+    city_population_descriptor: Optional[Path],
     data_quality_score_descriptor: Path,
     output_dir: Path,
 ):
@@ -148,13 +149,8 @@ def calc_correlation_pop_size(
 
     data_quality_scores = gpd.read_file(data_quality_score_descriptor)
 
-    city_populations = pd.read_csv(city_population_descriptor, header=0)
-    city_populations["population"] = np.log10(city_populations["population"] / 1000)
-
-    qscores_w_pop = data_quality_scores.merge(
-        city_populations,
-        on="URAU_CODE",
-        how="left",
+    qscores_w_pop = load_city_population_to_scores(
+        data_quality_scores, city_population_descriptor
     )
     qscores_w_pop["country"] = qscores_w_pop["URAU_CODE"].str[:2].map(country_map)
 
@@ -278,12 +274,12 @@ def calc_corrlation_poi_cnt(
 if __name__ == "__main__":
     config_file = "configs/default.yaml"
     result_root_dir = Path(
-        "/media/kta/heigit/01_Allgemein/Climate Action/x_min_city/Helix_results/accessibility_scores"
+        "/media/kta/heigit/01_Allgemein/Climate Action/x_min_city/results_20261126/results_90"
     )
-    output_dir = Path("experiments/result_analysis/data_quality")
+    output_dir = Path("experiments/result_analysis_261127/data_quality")
 
     poi_cnt_file = result_root_dir / "all_city_poi_cnts.gpkg"
-    city_population_file = result_root_dir.parent / "cities_with_population.csv"
+    city_population_file = None  # result_root_dir.parent / "cities_with_population.csv"
 
     total_access_score_file = result_root_dir / "all_city_scores.gpkg"
     category_access_score_dir = result_root_dir.parent / "aggregated_category_scores"
