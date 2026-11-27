@@ -117,7 +117,7 @@ def draw_sensitivity_analysis_result(
         drop=True
     )
 
-    fig, ax = plt.subplots(1, 1, figsize=(6, 10))
+    fig, ax = plt.subplots(1, 1, figsize=(6, 12))
     y_pos = np.arange(len(simulated_scores))
 
     # 95% CI horizontal error bars (drawn once, neutral colour, no legend).
@@ -174,9 +174,9 @@ def draw_sensitivity_analysis_result(
 if __name__ == "__main__":
     config_file = "configs/default.yaml"
     result_root_dir = Path(
-        "/media/kta/heigit/01_Allgemein/Climate Action/x_min_city/Helix_results/accessibility_scores"
+        "/media/kta/heigit/01_Allgemein/Climate Action/x_min_city/results_20261126/results_90"
     )
-    output_dir = Path("experiments/result_analysis/accessibility")
+    output_dir = Path("experiments/result_analysis_261127/accessibility")
 
     total_access_score_file = result_root_dir / "all_city_scores.gpkg"
     category_access_score_dir = result_root_dir.parent / "aggregated_category_scores"

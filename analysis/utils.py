@@ -1,3 +1,7 @@
+from pathlib import Path
+from typing import Optional
+
+import geopandas as gpd
 import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
@@ -19,6 +23,23 @@ city_name_fixes_map = {
 }
 
 travel_mode_map = {"foot-walking": "walking", "cycling-regular": "biking"}
+
+
+def load_city_population_to_scores(
+    scores: gpd.GeoDataFrame,
+    city_population_descriptor: Optional[Path],
+) -> gpd.GeoDataFrame:
+    if "population" in scores.columns:
+        scores["population"] = np.log10(scores["population"] / 1000)
+        return scores
+    else:
+        city_populations = gpd.read_file(city_population_descriptor)
+        city_populations["population"] = np.log10(city_populations["population"] / 1000)
+        return scores.merge(
+            city_populations[["URAU_CODE", "population"]],
+            on="URAU_CODE",
+            how="left",
+        )
 
 
 def calc_correlation_accessibility_anal(
@@ -83,7 +104,7 @@ def calc_correlation_accessibility_anal(
     ax.xaxis.set_major_locator(FixedLocator(tick_positions))
     ax.xaxis.set_major_formatter(FixedFormatter(tick_labels))
 
-    ax.set_ylim(0, 100)
+    ax.set_ylim(-10, 110)
 
 
 def calc_correlation_data_quality(
@@ -104,9 +125,9 @@ def calc_correlation_data_quality(
     slope, intercept, r_value, p_value, std_err = stats.linregress(x_valid, y_valid)
     # line_x = np.linspace(x.min(), x.max(), 100)
     if x_suffix == "quality":
-        line_x = np.linspace(0, 100, 100)
+        line_x = np.linspace(-5, 105, 110)
     else:
-        line_x = np.linspace(x.min(), x.max(), 100)
+        line_x = np.linspace(x.min(), x.max(), 110)
     line_y = slope * line_x + intercept
 
     # 3. Plot
@@ -134,9 +155,9 @@ def calc_correlation_data_quality(
 
     ax.set_title(f"{category_name.capitalize()} ({reg_label})", fontsize=11)
 
-    ax.set_xlim(0, 100) if x_suffix in ["access", "quality"] else ax.set_xlim(
+    ax.set_xlim(-5, 105) if x_suffix in ["access", "quality"] else ax.set_xlim(
         x.min(), x.max()
     )
-    ax.set_ylim(0, 100) if y_suffix in ["access", "quality"] else ax.set_ylim(
+    ax.set_ylim(-5, 105) if y_suffix in ["access", "quality"] else ax.set_ylim(
         y.min(), y.max()
     )
