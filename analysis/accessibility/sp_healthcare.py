@@ -84,10 +84,10 @@ if __name__ == "__main__":
     SPECIAL_CASE_CITIES = {
         "DE001C": {
             "name": "Berlin",
-            "category_weight": 0.1,
+            "category_weight": 1,
         },  # category_weight is from the poi_categories setting
-        "NL001C": {"name": "Amsterdam", "category_weight": 0.1},
-        "ES001C": {"name": "Madrid", "category_weight": 0.1},
+        "NL001C": {"name": "Amsterdam", "category_weight": 1},
+        "ES001C": {"name": "Madrid", "category_weight": 1},
     }
 
     MODE, TIME, CATEGORY = "foot-walking", 15, "healthcare"
