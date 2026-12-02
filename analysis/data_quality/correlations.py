@@ -169,7 +169,7 @@ def calc_correlation_pop_size(
     )
 
     handles, labels = ax.get_legend_handles_labels()
-    ax.set_ylim(50, 100)
+    ax.set_ylim(49, 101)
     ax.legend(handles, labels, loc="lower right")
     fig.supxlabel(
         "Population size (thousands of people, log scale)", y=0.07, fontsize=12

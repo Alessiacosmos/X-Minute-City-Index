@@ -104,7 +104,7 @@ def calc_correlation_accessibility_anal(
     ax.xaxis.set_major_locator(FixedLocator(tick_positions))
     ax.xaxis.set_major_formatter(FixedFormatter(tick_labels))
 
-    ax.set_ylim(-10, 110)
+    ax.set_ylim(-1, 101)
 
 
 def calc_correlation_data_quality(
@@ -155,9 +155,9 @@ def calc_correlation_data_quality(
 
     ax.set_title(f"{category_name.capitalize()} ({reg_label})", fontsize=11)
 
-    ax.set_xlim(-5, 105) if x_suffix in ["access", "quality"] else ax.set_xlim(
+    ax.set_xlim(-1, 101) if x_suffix in ["access", "quality"] else ax.set_xlim(
         x.min(), x.max()
     )
-    ax.set_ylim(-5, 105) if y_suffix in ["access", "quality"] else ax.set_ylim(
+    ax.set_ylim(-1, 101) if y_suffix in ["access", "quality"] else ax.set_ylim(
         y.min(), y.max()
     )

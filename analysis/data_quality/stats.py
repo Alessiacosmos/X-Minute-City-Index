@@ -97,7 +97,7 @@ def draw_boxplots_per_category_per_country(
     plt.xlabel("Country")
     plt.ylabel("Mapping Saturation score")
     plt.tight_layout()
-    plt.ylim(50, 100)
+    plt.ylim(49, 101)
     plt.savefig(output_dir / "boxplots_total_country.png", dpi=300)
     plt.close()
 
