@@ -4,7 +4,7 @@ from xmin_core.poi_categories.base import POICatogories, Category, SubCategory
 class DEHealthCareCategories(POICatogories):
     # special poi_category setting for Germany (DE)
     healthcare = Category(
-        weight=1,
+        weight=0.1,
         subcategories=[
             SubCategory(
                 name="primary_care",
@@ -27,17 +27,11 @@ class DEHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.05,
-                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
-                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
-                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
-                benchmark=2,
-            ),
-            SubCategory(
-                name="am_specialist",
-                sub_weight=0.15,
-                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
-                benchmark=2,
+                sub_weight=0.2,
+                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
+                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
+                "healthcare:speciality=emergency",
+                benchmark=3,
             ),
         ],
     )
@@ -46,7 +40,7 @@ class DEHealthCareCategories(POICatogories):
 class NLHealthCareCategories(POICatogories):
     # special poi_category setting for the Netherlands (NL)
     healthcare = Category(
-        weight=1,
+        weight=0.1,
         subcategories=[
             SubCategory(
                 name="primary_care",
@@ -69,17 +63,11 @@ class NLHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.005,
-                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
-                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
-                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
-                benchmark=2,
-            ),
-            SubCategory(
-                name="am_specialist",
-                sub_weight=0.005,
-                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
-                benchmark=2,
+                sub_weight=0.01,
+                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
+                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
+                "healthcare:speciality=emergency",
+                benchmark=3,
             ),
         ],
     )
@@ -88,7 +76,7 @@ class NLHealthCareCategories(POICatogories):
 class ESHealthCareCategories(POICatogories):
     # special poi_category setting for Spain (ES)
     healthcare = Category(
-        weight=1,
+        weight=0.1,
         subcategories=[
             Category(
                 group="primary_care",
@@ -123,17 +111,11 @@ class ESHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.005,
-                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
-                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
-                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
-                benchmark=2,
-            ),
-            SubCategory(
-                name="am_specialist",
-                sub_weight=0.005,
-                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
-                benchmark=2,
+                sub_weight=0.01,
+                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
+                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
+                "healthcare:speciality=emergency",
+                benchmark=3,
             ),
         ],
     )
