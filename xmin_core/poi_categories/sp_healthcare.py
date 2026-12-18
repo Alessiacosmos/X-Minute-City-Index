@@ -27,11 +27,17 @@ class DEHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.2,
-                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
-                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
-                "healthcare:speciality=emergency",
-                benchmark=3,
+                sub_weight=0.05,
+                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
+                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
+                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
+                benchmark=2,
+            ),
+            SubCategory(
+                name="am_specialist",
+                sub_weight=0.15,
+                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
+                benchmark=2,
             ),
         ],
     )
@@ -63,11 +69,17 @@ class NLHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.01,
-                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
-                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
-                "healthcare:speciality=emergency",
-                benchmark=3,
+                sub_weight=0.005,
+                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
+                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
+                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
+                benchmark=2,
+            ),
+            SubCategory(
+                name="am_specialist",
+                sub_weight=0.005,
+                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
+                benchmark=2,
             ),
         ],
     )
@@ -111,11 +123,17 @@ class ESHealthCareCategories(POICatogories):
             ),
             SubCategory(
                 name="specialist",
-                sub_weight=0.01,
-                tag="healthcare:speciality=ophtalmology or healthcare:speciality=paediatrics or "
-                "healthcare:speciality=gynaecology or healthcare:speciality=dermatology or "
-                "healthcare:speciality=emergency",
-                benchmark=3,
+                sub_weight=0.005,
+                tag="(amenity=doctors or healthcare=doctor or amenity=clinic) and "
+                "(healthcare:speciality=* and (healthcare:speciality!=general and healthcare:speciality!=internal)) and "
+                "not (healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency))",
+                benchmark=2,
+            ),
+            SubCategory(
+                name="am_specialist",
+                sub_weight=0.005,
+                tag="healthcare:speciality in (ophthalmology, paediatrics, gynaecology, dermatology, emergency)",
+                benchmark=2,
             ),
         ],
     )
