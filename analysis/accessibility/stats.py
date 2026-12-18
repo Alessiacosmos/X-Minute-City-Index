@@ -35,6 +35,8 @@ def present_scores_at_different_travel_settings(
         average_scores, axis=1, ignore_index=True
     )  # index = Germany, Netherlands, Spain, mode, time
 
+    average_scores.to_csv(output_dir / "scores_across_mode_time.csv")
+
     fig, ax = plt.subplots(figsize=(7, 5))
     x_positions = {
         (average_scores.loc["mode", acol], average_scores.loc["time", acol]): acol + 1
